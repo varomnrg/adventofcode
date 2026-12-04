@@ -1,6 +1,6 @@
 package tools
 
-// Map returns f applied to every element, e.g. Map(lines, strconv.Itoa) or Map(chars, strings.ToUpper).
+// Map returns f applied to every element, e.g. Map(chars, strings.ToUpper) or Map(nums, strconv.Itoa).
 func Map[T, U any](xs []T, f func(T) U) []U {
 	out := make([]U, len(xs))
 	for i, x := range xs {
