@@ -2,38 +2,20 @@ package main
 
 import (
 	"2026/tools"
-	"flag"
-	"fmt"
 	"math"
 	"strings"
 )
 
-const day = 2
-
 func main() {
-	part := flag.Int("part", 1, "puzzle part (1 or 2)")
-	input := flag.String("input", "input.txt", "input file inside the day folder (.txt optional)")
-	example := flag.Bool("example", false, "shorthand for -input example.txt")
-	debug := flag.Bool("debug", false, "print debug output")
-	flag.Parse()
+	tools.Run(2, parse, part1, part2,
+		tools.WithPartInput(1, "input1"),
+		tools.WithPartInput(2, "input2"),
+	)
+}
 
-	if *example {
-		*input = "example.txt"
-	}
-
-	tools.SetDebug(*debug)
-	lines := tools.Lines(day, *input)
-	// The map keys in part1 are uppercase but the input is lowercase.
-	chars := tools.Chars(lines)
-	for i, c := range chars {
-		chars[i] = strings.ToUpper(c)
-	}
-
-	if *part == 1 {
-		fmt.Println(part1(chars))
-	} else {
-		fmt.Println(part2(chars))
-	}
+// part1 and part2 key their colour maps by uppercase letters; the input is lowercase.
+func parse(raw string) []string {
+	return tools.Map(tools.Chars(raw), strings.ToUpper)
 }
 
 func part1(lines []string) int {
