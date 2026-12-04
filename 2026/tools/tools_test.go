@@ -68,6 +68,25 @@ func TestInputFor(t *testing.T) {
 	}
 }
 
+func TestFormatKV(t *testing.T) {
+	cases := []struct {
+		msg  string
+		kv   []any
+		want string
+	}{
+		{"step", nil, "step"},
+		{"step", []any{"last", 3, "line", "R"}, "step last=3 line=R"},
+		{"step", []any{"text", "a b", "empty", ""}, `step text="a b" empty=""`},
+		{"step", []any{"nums", []int{1, 2}}, `step nums="[1 2]"`},
+		{"step", []any{"orphan"}, "step orphan=<missing>"},
+	}
+	for _, tc := range cases {
+		if got := formatKV(tc.msg, tc.kv); got != tc.want {
+			t.Errorf("formatKV(%q, %v) = %q, want %q", tc.msg, tc.kv, got, tc.want)
+		}
+	}
+}
+
 func TestPick(t *testing.T) {
 	if got, _ := pick(2, "one", "two"); got != "two" {
 		t.Errorf("pick(2) = %q, want two", got)

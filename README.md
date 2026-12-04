@@ -40,7 +40,7 @@ go run ./day1 -input input_p1     # any file in day1/ (.txt is optional)
 | `-part`    | `1`         | Which part to run (`1` or `2`)               |
 | `-input`   | `input.txt` | Input file inside the day folder (see below) |
 | `-example` | `false`     | Shorthand for `-input example.txt`           |
-| `-debug`   | `false`     | Enable `tools.D` / `tools.Df` debug printing |
+| `-debug`   | `false`     | Enable `tools.D` / `Df` / `Dw` debug printing |
 
 ### Writing a day
 
@@ -77,6 +77,8 @@ Helpers in `tools`:
 -   `Chars(raw)` splits input into single characters, skipping whitespace.
 -   `Map`, `Filter`, `Reduce` are generic slice helpers.
 -   `D(...)` / `Df(format, ...)` print only when `-debug` is set.
+-   `Dw(msg, key, value, ...)` prints zap-style pairs when `-debug` is set: `Dw("step", "last", 3, "added", 5)`
+    prints `step last=3 added=5`.
 
 Because `parse` and the parts are plain functions, they can be tested without files, e.g.
 `part1(parse("rogb"))`. Run the `tools` tests with `go test ./...`.
