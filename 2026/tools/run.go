@@ -52,6 +52,7 @@ func Run[T, R any](day int, parse func(string) T, part1, part2 func(T) R, opts .
 	fmt.Println(solve(parse(raw)))
 }
 
+// newConfig starts every part on input.txt, then applies the day's options over it.
 func newConfig(opts []Option) config {
 	c := config{inputs: map[int]string{1: "input.txt", 2: "input.txt"}}
 	for _, opt := range opts {
@@ -72,6 +73,7 @@ func (c config) inputFor(part int, flagInput string, example bool) string {
 	}
 }
 
+// pick returns the solver for -part, or an error for anything other than 1 or 2.
 func pick[F any](part int, part1, part2 F) (F, error) {
 	switch part {
 	case 1:
@@ -84,6 +86,7 @@ func pick[F any](part int, part1, part2 F) (F, error) {
 	}
 }
 
+// read loads dayN/<name>, adding .txt when name has no extension; paths are relative to the 2026 module root.
 func read(day int, name string) (string, error) {
 	if filepath.Ext(name) == "" {
 		name += ".txt"
@@ -92,6 +95,7 @@ func read(day int, name string) (string, error) {
 	return string(data), err
 }
 
+// fail prints err to stderr and exits with status 1.
 func fail(err error) {
 	fmt.Fprintln(os.Stderr, err)
 	os.Exit(1)
