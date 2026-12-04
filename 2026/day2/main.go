@@ -32,15 +32,10 @@ func part1(lines []string) int {
 	last := "R"
 
 	for _, line := range lines {
-		tools.D("line", line)
-
 		lastInt, _ := maps[last]
 		lineInt, _ := maps[line]
 
 		added := math.MinInt
-
-		tools.D("last :", lastInt)
-		tools.D("line :", lineInt)
 
 		if lastInt < lineInt {
 			added = lineInt - lastInt
@@ -51,13 +46,12 @@ func part1(lines []string) int {
 		}
 
 		result += added
-		tools.D("added :", added)
-		tools.D("result :", result)
+		tools.Dw("step", "from", last, "to", line, "last", lastInt, "line", lineInt, "added", added, "result", result)
 
 		last = line
 	}
 
-	tools.D("final result :", result)
+	tools.Dw("done", "result", result)
 
 	return result
 }
